@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda Virtual</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.producto {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 5px gray;
+}
+
+.producto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button {
+    background: green;
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+.carrito {
+    background: white;
+    margin: 20px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 Mi Tienda Virtual</h1>
+    <p>Productos en carrito: <span id="contador">0</span></p>
+</header>
+
+<div class="contenedor">
+
+    <div class="producto">
+        <img src="https://rimage.ripley.com.pe/home.ripley/Attachment/MKP/1737/PMP00001552308/full_image-1.jpeg">
+        <h3>Audífonos</h3>
+        <p>S/ 50</p>
+        <button onclick="agregar('Audífonos', 50)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEWyPpWB9tzBtcH3CC5Q25rkqbqw9Vd8EMMQ&s">
+        <h3>Teclado</h3>
+        <p>S/ 80</p>
+        <button onclick="agregar('Teclado', 80)">Agregar</button>
+    </div>
+
+    <div class="producto">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_M5Nz8JzF_QHqTXdQUx9Kbq5ISMPSd_7ouw&s">
+        <h3>Mouse Gamer</h3>
+        <p>S/ 40</p>
+        <button onclick="agregar('Mouse Gamer', 40)">Agregar</button>
+    </div>
+
+</div>
+
+<div class="carrito">
+    <h2>🧾 Carrito de compras</h2>
+    <ul id="lista"></ul>
+    <h3>Total: S/ <span id="total">0</span></h3>
+    <button onclick="vaciar()">Vaciar carrito</button>
+</div>
+
+<script>
+let carrito = [];
+let total = 0;
+
+function agregar(nombre, precio) {
+    carrito.push({nombre, precio});
+    total += precio;
+
+    document.getElementById("contador").textContent = carrito.length;
+    document.getElementById("total").textContent = total;
+
+    mostrarCarrito();
+}
+
+function mostrarCarrito() {
+    let lista = document.getElementById("lista");
+    lista.innerHTML = "";   
+
+    carrito.forEach(producto => {
+        let li = document.createElement("li");
+        li.textContent = producto.nombre + " - S/ " + producto.precio;
+        lista.appendChild(li);
+    });
+}
+
+function vaciar() {
+    carrito = [];
+    total = 0;
+    document.getElementById("contador").textContent = 0;
+    document.getElementById("total").textContent = 0;
+    document.getElementById("lista").innerHTML = "";
+}
+</script>
+
+</body>
+</html>
